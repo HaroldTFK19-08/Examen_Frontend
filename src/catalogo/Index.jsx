@@ -1,5 +1,5 @@
 import { useFetch } from "../hooks/FetchUse";
-import useCarrito from "../store/UseCarrito";
+import useCarrito from "../store/useCarrito";
 
 export default function ProductosFetch() {
   const agregarProducto = useCarrito((state) => state.agregarProducto);
