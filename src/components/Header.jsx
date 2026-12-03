@@ -45,26 +45,14 @@ export default function Header() {
               </li>
               <li>
                 <NavLink
-                  to="/carrito"
+                  to="/compras"
                   className={({ isActive }) =>
                     `rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
                       isActive ? "bg-white/15" : ""
                     }`
                   }
                 >
-                  Mi Carrito
-                </NavLink>
-              </li>
-              <li>
-                <NavLink
-                  to="/resumen-compra"
-                  className={({ isActive }) =>
-                    `rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
-                      isActive ? "bg-white/15" : ""
-                    }`
-                  }
-                >
-                  Mis pedidos
+                  Compras
                 </NavLink>
               </li>
             </ul>

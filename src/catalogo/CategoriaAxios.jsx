@@ -1,9 +1,15 @@
+import { useState } from "react";
 import { useAxiosCategory } from "../hooks/CategoriaUse";
 import useCarrito from "../store/useCarrito";
+import NoEncontrado from "../components/NoEncontrado";
 
 export default function CategoriaAxios() {
   const { productos, error, carga } = useAxiosCategory();
   const agregarProducto = useCarrito((state) => state.agregarProducto);
+  const [busqueda, setBusqueda] = useState("");
+  const productosFiltrados = productos.filter((producto) =>
+    producto.title.toLowerCase().includes(busqueda.trim().toLowerCase())
+  );
   if (carga) {
     return (
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -23,12 +29,7 @@ export default function CategoriaAxios() {
     );
   }
   if (error) {
-    return (
-      <div className="mx-auto max-w-2xl rounded-2xl border border-red-200 bg-white p-6 text-red-700 shadow-sm">
-        <h1 className="text-xl font-bold">Error al cargar los productos</h1>
-        <p className="mt-2">{error}</p>
-      </div>
-    );
+    return <NoEncontrado mensaje={error} />;
   }
   return (
     <>
@@ -36,7 +37,21 @@ export default function CategoriaAxios() {
         <h1 className="col-span-full mb-2 text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl">
           Productos
         </h1>
-        {productos.map((producto) => (
+        <label className="col-span-full">
+          <span className="sr-only">Buscar productos por nombre</span>
+          <input
+            type="search"
+            value={busqueda}
+            onChange={(event) => setBusqueda(event.target.value)}
+            placeholder="Buscar productos..."
+            className="w-full rounded-xl border border-emerald-200 bg-white px-4 py-3 text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200"
+          />
+        </label>
+        {productosFiltrados.length === 0 ? (
+          <p className="col-span-full rounded-xl bg-white p-5 text-slate-600">
+            No se encontraron productos con ese nombre.
+          </p>
+        ) : productosFiltrados.map((producto) => (
           <div
             key={producto.id}
             className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg"
