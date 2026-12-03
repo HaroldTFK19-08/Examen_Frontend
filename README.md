@@ -1,16 +1,15 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+$ git log --oneline --reverse
+218aa76 inicio-commits
+80c110a segundo-commt
+7b89dbe tercer-commit
+14421f5 cuarto commit
+e01d865 quinto-commit
+e44b383 sexto-commit
+345f624 septimo-commit
+5151f08 octavo-commit
+0c43a78 noveno-commit
+d140d27 decimo-commit
+cab234c onceavo-commit
+ea5c58a doceavo-commit
+601c448 trceeavo-commit
+76311a3 catorceeavo-commit
