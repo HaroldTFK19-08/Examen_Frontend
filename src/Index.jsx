@@ -1,4 +1,6 @@
 import { useNavigate } from "react-router-dom";
+import ImagenCompras from "./assets/images.jpeg";
+import ImagenProductos from "./assets/images (1).jpeg";
 
 export default function Index() {
   const navigate = useNavigate();
@@ -6,6 +8,18 @@ export default function Index() {
   return (
     <>
       <section className="mx-auto max-w-3xl rounded-3xl border border-emerald-100 bg-gradient-to-br from-white to-emerald-50 p-8 text-center shadow-lg shadow-emerald-950/5 sm:p-12">
+          <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <img
+              src={ImagenCompras}
+              alt="Compras en línea desde una computadora"
+              className="h-48 w-full rounded-2xl object-cover shadow-sm"
+            />
+            <img
+              src={ImagenProductos}
+              alt="Productos frescos exhibidos en un mercado"
+              className="h-48 w-full rounded-2xl object-cover shadow-sm"
+            />
+          </div>
           <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
             FrutiValle
           </p>

@@ -1,3 +1,4 @@
+//Aqui se muestra en pantalla los datos que estan en la api de axios con categoria
 import { useState } from "react";
 import { useAxiosCategory } from "../hooks/CategoriaUse";
 import useCarrito from "../store/useCarrito";
@@ -8,7 +9,7 @@ export default function CategoriaAxios() {
   const agregarProducto = useCarrito((state) => state.agregarProducto);
   const [busqueda, setBusqueda] = useState("");
   const productosFiltrados = productos.filter((producto) =>
-    producto.title.toLowerCase().includes(busqueda.trim().toLowerCase())
+    producto.title.toLowerCase().includes(busqueda.trim().toLowerCase()),
   );
   if (carga) {
     return (
@@ -51,25 +52,27 @@ export default function CategoriaAxios() {
           <p className="col-span-full rounded-xl bg-white p-5 text-slate-600">
             No se encontraron productos con ese nombre.
           </p>
-        ) : productosFiltrados.map((producto) => (
-          <div
-            key={producto.id}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg"
-          >
-            <h3 className="mb-5 text-base font-semibold leading-relaxed text-slate-800">
-              {producto.title}
-            </h3>
-            <p className="inline-flex rounded-full bg-emerald-100 px-3 py-1.5 text-sm font-bold text-emerald-900">
-              ${producto.price}
-            </p>
-            <button
-              onClick={() => agregarProducto(producto)}
-              className="mt-5 rounded-full bg-emerald-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-900"
+        ) : (
+          productosFiltrados.map((producto) => (
+            <div
+              key={producto.id}
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-lg"
             >
-              Agregar al carrito
-            </button>
-          </div>
-        ))}
+              <h3 className="mb-5 text-base font-semibold leading-relaxed text-slate-800">
+                {producto.title}
+              </h3>
+              <p className="inline-flex rounded-full bg-emerald-100 px-3 py-1.5 text-sm font-bold text-emerald-900">
+                ${producto.price}
+              </p>
+              <button
+                onClick={() => agregarProducto(producto)}
+                className="mt-5 rounded-full bg-emerald-800 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-900"
+              >
+                Agregar al carrito
+              </button>
+            </div>
+          ))
+        )}
       </div>
     </>
   );
