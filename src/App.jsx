@@ -4,10 +4,10 @@ import ProductosFetch from "./catalogo/Index";
 import Carrito from "./compras/Carrito";
 import Layout from "./layouts/Layout";
 import { Navigate, Routes, Route } from "react-router-dom";
-import ResumenCompra from "./compras/ResumenCompra";
 import SeccionCatalogo from "./catalogo/SeccionCatalogo";
 import CategoriaAxios from "./catalogo/CategoriaAxios";
 import SeccionCompras from "./compras/SeccionCompras";
+import Pedidos from "./compras/Pedidos";
 
 const App = () => {
   return (
@@ -24,7 +24,7 @@ const App = () => {
           <Route path="compras" element={<SeccionCompras />}>
             <Route index element={<Navigate to="carrito" replace />} />
             <Route path="carrito" element={<Carrito />} />
-            <Route path="pedidos" element={<ResumenCompra />} />
+            <Route path="pedidos" element={<Pedidos />} />
           </Route>
           <Route
             path="carrito"

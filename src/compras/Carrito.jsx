@@ -7,6 +7,7 @@ export default function Carrito() {
   const productos = useCarrito((state) => state.productos);
   const eliminarProducto = useCarrito((state) => state.eliminarProducto);
   const vaciarCarrito = useCarrito((state) => state.vaciarCarrito);
+  const crearPedido = useCarrito((state) => state.crearPedido);
   const resumen = productos.reduce((resultado, producto) => {
     const cantidadActual = resultado.cantidades.get(producto.id) ?? 0;
     resultado.cantidades.set(producto.id, cantidadActual + 1);
@@ -84,6 +85,17 @@ export default function Carrito() {
       </div>
 
       <ResumenCompra />
+      <button
+        onClick={() => {
+          const pedido = crearPedido();
+          if (pedido) {
+            navigate("/compras/pedidos");
+          }
+        }}
+        className="mt-5 rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900"
+      >
+        Confirmar compra
+      </button>
     </section>
   );
 }
