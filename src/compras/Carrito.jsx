@@ -23,16 +23,16 @@ export default function Carrito() {
 
   if (productos.length === 0) {
     return (
-      <section className="mx-auto max-w-2xl rounded-3xl border border-emerald-100 bg-white p-8 text-center shadow-sm">
-        <h1 className="text-3xl font-bold text-emerald-950">
+      <section className="mx-auto max-w-2xl rounded-3xl border border-emerald-100 bg-white p-8 text-center shadow-lg shadow-emerald-950/5 sm:p-12">
+        <h1 className="text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">
           Tu carrito está vacío
         </h1>
-        <p className="mt-3 text-slate-600">
+        <p className="mx-auto mt-3 max-w-lg leading-relaxed text-slate-600">
           Agrega productos desde las secciones de Axios o Fetch.
         </p>
         <button
           onClick={() => navigate("/catalogo/axios")}
-          className="mt-6 inline-block rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900"
+          className="mt-6 inline-flex items-center justify-center rounded-full bg-emerald-800 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
         >
           Ver productos
         </button>
@@ -41,34 +41,34 @@ export default function Carrito() {
   }
 
   return (
-    <section>
-      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold tracking-tight text-emerald-950 sm:text-4xl">
+    <section className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-extrabold tracking-tight text-emerald-950 sm:text-4xl">
           Carrito de compras
         </h1>
         <button
           onClick={vaciarCarrito}
-          className="rounded-full border border-red-200 px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50"
+          className="rounded-full border border-red-200 bg-white px-4 py-2.5 text-sm font-bold text-red-700 transition hover:border-red-300 hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
         >
           Vaciar carrito
         </button>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {productosAgrupados.map((producto) => {
           const cantidad = resumen.cantidades.get(producto.id);
           return (
           <article
             key={producto.id}
-            className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            className="flex h-full flex-col rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-lg"
           >
-            <h2 className="font-semibold leading-relaxed text-slate-800">
+            <h2 className="text-lg font-bold leading-relaxed text-slate-800">
               {producto.title}
             </h2>
-            <p className="mt-4 font-bold text-emerald-900">
+            <p className="mt-4 w-fit rounded-full bg-emerald-50 px-3 py-1.5 font-extrabold text-emerald-900 ring-1 ring-emerald-100">
               ${producto.price.toFixed(2)} c/u
             </p>
-            <p className="mt-2 text-sm font-semibold text-slate-600">
+            <p className="mt-3 text-sm font-medium text-slate-600">
               Cantidad: {cantidad}
             </p>
             <p className="mt-2 text-sm font-bold text-emerald-800">
@@ -76,7 +76,7 @@ export default function Carrito() {
             </p>
             <button
               onClick={() => eliminarProducto(producto.id)}
-              className="mt-5 rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
+              className="mt-auto w-full rounded-full bg-red-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
             >
               Eliminar una unidad
             </button>
@@ -93,7 +93,7 @@ export default function Carrito() {
             navigate("/compras/pedidos");
           }
         }}
-        className="mt-5 rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900"
+        className="w-full rounded-full bg-emerald-800 px-6 py-3.5 text-sm font-bold text-white shadow-md transition hover:-translate-y-0.5 hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 sm:w-auto"
       >
         Confirmar compra
       </button>

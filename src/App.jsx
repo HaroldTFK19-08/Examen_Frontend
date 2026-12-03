@@ -18,6 +18,7 @@ const App = () => {
           <Route index element={<Index />} />
           {/* Axios y Fetch se muestran dentro de la sección de catálogo. */}
           <Route path="catalogo" element={<SeccionCatalogo />}>
+            <Route index element={<Navigate to="axios" replace />} />
             <Route path="axios" element={<ConsumoAxios />} />
             <Route path="fetch" element={<ProductosFetch />} />
             <Route path="categoria" element={<CategoriaAxios />} />
