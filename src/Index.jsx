@@ -1,9 +1,33 @@
-import Layout from "./layouts/Layout";
+import { Link } from "react-router-dom";
 
 export default function Index() {
   return (
     <>
-      <Layout></Layout>
+      <section className="mx-auto max-w-3xl rounded-3xl border border-emerald-100 bg-gradient-to-br from-white to-emerald-50 p-8 text-center shadow-lg shadow-emerald-950/5 sm:p-12">
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.2em] text-emerald-700">
+            FrutiValle
+          </p>
+          <h1 className="text-4xl font-bold tracking-tight text-emerald-950 sm:text-5xl">
+            ¡Bienvenido!
+          </h1>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg">
+            Explora los productos y conoce cómo obtenerlos usando Axios o Fetch.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/catalogo"
+              className="rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            >
+              Ver productos con Axios
+            </Link>
+            <Link
+              to="/catalogo-fetch"
+              className="rounded-full border border-emerald-200 bg-white px-5 py-3 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            >
+              Ver productos con Fetch
+            </Link>
+          </div>
+      </section>
     </>
   );
 }

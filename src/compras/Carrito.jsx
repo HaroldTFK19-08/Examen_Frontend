@@ -1,12 +1,23 @@
-import useCarrito from "../store/UseCarrito";
+import useCarrito from "../store/useCarrito";
 import { Link } from "react-router-dom";
+import ResumenCompra from "./ResumenCompra";
 
 export default function Carrito() {
   const productos = useCarrito((state) => state.productos);
   const eliminarProducto = useCarrito((state) => state.eliminarProducto);
   const vaciarCarrito = useCarrito((state) => state.vaciarCarrito);
-  // El total se calcula a partir de las unidades que están actualmente en el store.
-  const total = productos.reduce((suma, producto) => suma + producto.price, 0);
+  const resumen = productos.reduce((resultado, producto) => {
+    const cantidadActual = resultado.cantidades.get(producto.id) ?? 0;
+    resultado.cantidades.set(producto.id, cantidadActual + 1);
+    resultado.total += producto.price;
+    return resultado;
+  }, { cantidades: new Map(), total: 0 });
+
+  const productosAgrupados = productos.filter(
+    (producto, indice, lista) =>
+      lista.findIndex((item) => item.id === producto.id) === indice
+  );
+
   if (productos.length === 0) {
     return (
       <section className="mx-auto max-w-2xl rounded-3xl border border-emerald-100 bg-white p-8 text-center shadow-sm">
@@ -17,7 +28,7 @@ export default function Carrito() {
           Agrega productos desde las secciones de Axios o Fetch.
         </p>
         <Link
-          to="/consumo-axios"
+          to="/catalogo"
           className="mt-6 inline-block rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900"
         >
           Ver productos
@@ -41,30 +52,40 @@ export default function Carrito() {
       </div>
 
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {productos.map((producto, index) => (
+        {productosAgrupados.map((producto) => {
+          const cantidad = resumen.cantidades.get(producto.id);
+          return (
           <article
-            key={`${producto.id}-${index}`}
+            key={producto.id}
             className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
           >
             <h2 className="font-semibold leading-relaxed text-slate-800">
               {producto.title}
             </h2>
             <p className="mt-4 font-bold text-emerald-900">
-              ${producto.price.toFixed(2)}
+              ${producto.price.toFixed(2)} c/u
+            </p>
+            <p className="mt-2 text-sm font-semibold text-slate-600">
+              Cantidad: {cantidad}
+            </p>
+            <p className="mt-2 text-sm font-bold text-emerald-800">
+              Subtotal: ${(producto.price * cantidad).toFixed(2)}
             </p>
             <button
               onClick={() => eliminarProducto(producto.id)}
               className="mt-5 rounded-full bg-red-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-700"
             >
-              Eliminar
+              Eliminar una unidad
             </button>
           </article>
-        ))}
+          );
+        })}
       </div>
 
-      <p className="mt-8 text-right text-xl font-bold text-emerald-950">
-        Total: ${total.toFixed(2)}
-      </p>
+      <ResumenCompra
+        cantidadProductos={productos.length}
+        total={resumen.total}
+      />
     </section>
   );
 }

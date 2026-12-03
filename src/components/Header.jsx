@@ -1,4 +1,5 @@
 import LogoFruteria from "../assets/banner-compras.svg";
+import { NavLink } from "react-router-dom";
 
 export default function Header() {
   return (
@@ -18,28 +19,28 @@ export default function Header() {
           <nav className="flex flex-wrap gap-2">
             <ul>
               <li>
-                <a
-                  href="/catalogo-fetch"
+                <NavLink
+                  to="/catalogo-fetch"
                   className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                 >
                   Fetch
-                </a>
+                </NavLink>
               </li>
               <li>
-                <a
-                  href="/catalogo"
+                <NavLink
+                  to="/catalogo"
                   className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                 >
                   Axios
-                </a>
+                </NavLink>
               </li>
               <li>
-                <a
-                  href="#"
+                <NavLink
+                  to="/carrito"
                   className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
                 >
                   Carrito
-                </a>
+                </NavLink>
               </li>
             </ul>
           </nav>

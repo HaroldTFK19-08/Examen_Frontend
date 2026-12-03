@@ -10,7 +10,11 @@ export const useFetch = () => {
         const Datos = async () => {
             try{
                 const response = await obtenerProductosFetch();
-                setProductos(response);
+                if (Array.isArray(response)) {
+                    setProductos(response);
+                } else {
+                    throw new Error("La API no devolvió una lista de productos");
+                }
             }
             catch(error){
                 setError(error.message);
