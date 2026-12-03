@@ -6,6 +6,7 @@ import Layout from "./layouts/Layout";
 import { Routes, Route } from "react-router-dom";
 import ResumenCompra from "./compras/ResumenCompra";
 import SeccionCatalogo from "./catalogo/SeccionCatalogo";
+import CategoriaAxios from "./catalogo/CategoriaAxios";
 
 const App = () => {
   return (
@@ -17,6 +18,7 @@ const App = () => {
           <Route path="catalogo" element={<SeccionCatalogo />}>
             <Route path="axios" element={<ConsumoAxios />} />
             <Route path="fetch" element={<ProductosFetch />} />
+            <Route path="categoria" element={<CategoriaAxios />} />
           </Route>
           <Route path="carrito" element={<Carrito />} />
           <Route path="resumen-compra" element={<ResumenCompra />} />

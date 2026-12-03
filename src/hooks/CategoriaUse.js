@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import {CategoriaAxios} from "../services/CategoriaAxios"
 
-export const useAxios = () => {
+export const useAxiosCategory = () => {
     const [productos, setProductos] = useState([]);
     const [carga, setCarga] = useState(true);
     const [error, setError] = useState(null);
