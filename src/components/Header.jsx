@@ -1,0 +1,35 @@
+import LogoFruteria from "../assets/banner-compras.svg";
+
+export default function Header() {
+  return (
+    <>
+      <header className="flex flex-col gap-4 bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-800 px-5 py-5 text-white shadow-lg shadow-emerald-950/10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <div>
+          <div>
+            <img src={LogoFruteria} alt="Logo" />
+          </div>
+          <div>
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">
+              FrutiValle
+            </h1>
+          </div>
+        </div>
+        <div>
+          <nav className="flex flex-wrap gap-2">
+            <ul>
+              <li>
+                <a href="#" className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">Fetch</a>
+              </li>
+              <li>
+                <a href="#" className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">Axios</a>
+              </li>
+              <li>
+                <a href="#" className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300">Carrito</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+    </>
+  );
+}
