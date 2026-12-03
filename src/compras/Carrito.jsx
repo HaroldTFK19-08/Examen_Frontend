@@ -1,8 +1,9 @@
 import useCarrito from "../store/useCarrito";
-import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import ResumenCompra from "./ResumenCompra";
 
 export default function Carrito() {
+  const navigate = useNavigate();
   const productos = useCarrito((state) => state.productos);
   const eliminarProducto = useCarrito((state) => state.eliminarProducto);
   const vaciarCarrito = useCarrito((state) => state.vaciarCarrito);
@@ -27,12 +28,12 @@ export default function Carrito() {
         <p className="mt-3 text-slate-600">
           Agrega productos desde las secciones de Axios o Fetch.
         </p>
-        <Link
-          to="/catalogo"
+        <button
+          onClick={() => navigate("/catalogo")}
           className="mt-6 inline-block rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900"
         >
           Ver productos
-        </Link>
+        </button>
       </section>
     );
   }
@@ -82,10 +83,7 @@ export default function Carrito() {
         })}
       </div>
 
-      <ResumenCompra
-        cantidadProductos={productos.length}
-        total={resumen.total}
-      />
+      <ResumenCompra />
     </section>
   );
 }

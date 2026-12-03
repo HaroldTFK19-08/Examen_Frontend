@@ -21,7 +21,11 @@ export default function Header() {
               <li>
                 <NavLink
                   to="/catalogo-fetch"
-                  className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                  className={({ isActive }) =>
+                    `rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
+                      isActive ? "bg-white/15" : ""
+                    }`
+                  }
                 >
                   Fetch
                 </NavLink>
@@ -29,7 +33,11 @@ export default function Header() {
               <li>
                 <NavLink
                   to="/catalogo"
-                  className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                  className={({ isActive }) =>
+                    `rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
+                      isActive ? "bg-white/15" : ""
+                    }`
+                  }
                 >
                   Axios
                 </NavLink>
@@ -37,9 +45,25 @@ export default function Header() {
               <li>
                 <NavLink
                   to="/carrito"
-                  className="rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300"
+                  className={({ isActive }) =>
+                    `rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
+                      isActive ? "bg-white/15" : ""
+                    }`
+                  }
                 >
                   Carrito
+                </NavLink>
+              </li>
+              <li>
+                <NavLink
+                  to="/resumen-compra"
+                  className={({ isActive }) =>
+                    `rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
+                      isActive ? "bg-white/15" : ""
+                    }`
+                  }
+                >
+                  Resumen
                 </NavLink>
               </li>
             </ul>
