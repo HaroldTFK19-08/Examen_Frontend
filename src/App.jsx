@@ -1,4 +1,4 @@
-// Define las rutas principales del catálogo y las compras.
+// Define las rutas principales del catálogo y las compras del proyecto.
 import Index from "./Index";
 import ConsumoAxios from "./catalogo/ProductosAxios";
 import ProductosFetch from "./catalogo/Index";
