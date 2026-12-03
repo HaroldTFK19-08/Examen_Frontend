@@ -1,3 +1,4 @@
+// Muestra el historial de pedidos guardados en Zustand.
 import { useNavigate } from "react-router-dom";
 import useCarrito from "../store/useCarrito";
 

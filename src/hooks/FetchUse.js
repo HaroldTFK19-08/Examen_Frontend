@@ -1,4 +1,4 @@
-//hook para hacer el  consumo de la api con fetch
+// Gestiona la carga, los productos y errores obtenidos con Fetch.
 import { obtenerProductosFetch } from "../services/FetchServices";
 import { useState, useEffect } from "react";
 

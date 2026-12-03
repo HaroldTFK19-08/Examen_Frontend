@@ -1,3 +1,4 @@
+// Muestra el inicio, sus imágenes y accesos al catálogo.
 import { useNavigate } from "react-router-dom";
 import ImagenCompras from "./assets/images.jpeg";
 import ImagenProductos from "./assets/images (1).jpeg";

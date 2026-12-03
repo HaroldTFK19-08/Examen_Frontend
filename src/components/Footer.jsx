@@ -1,4 +1,4 @@
-//componete reutilizable para el pie de pagina
+// Presenta los créditos y las APIs utilizadas.
 
 export default function Footer() {
   const anio = new Date().getFullYear();

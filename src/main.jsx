@@ -1,3 +1,4 @@
+// Monta la aplicación React dentro del router del navegador.
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";

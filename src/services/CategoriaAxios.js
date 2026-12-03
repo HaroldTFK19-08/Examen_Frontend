@@ -1,3 +1,4 @@
+// Solicita productos de la categoría groceries con Axios.
 import { Apiaxios } from "../config/api/AxiosP";
 export const CategoriaAxios = async ()=>{
     try{

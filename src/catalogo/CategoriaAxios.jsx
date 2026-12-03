@@ -1,4 +1,4 @@
-//Aqui se muestra en pantalla los datos que estan en la api de axios con categoria
+// Consulta y filtra productos de la categoría de groceries con Axios.
 import { useState } from "react";
 import { useAxiosCategory } from "../hooks/CategoriaUse";
 import useCarrito from "../store/useCarrito";

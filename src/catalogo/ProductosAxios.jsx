@@ -1,3 +1,4 @@
+// Consulta y filtra productos obtenidos con Axios.
 import { useState } from "react";
 import { useAxios } from "../hooks/AxiosUse";
 import useCarrito from "../store/useCarrito";

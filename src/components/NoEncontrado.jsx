@@ -1,3 +1,4 @@
+// Muestra el error cuando falla la carga de productos.
 export default function NoEncontrado({ mensaje }) {
   return (
     <section

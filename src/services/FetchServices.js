@@ -1,3 +1,4 @@
+// Consulta los productos de Fake Store con Fetch.
 const API_URL = "https://fakestoreapi.com/products";
 
 export const obtenerProductosFetch = async () => {

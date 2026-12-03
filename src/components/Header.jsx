@@ -1,3 +1,4 @@
+// Presenta la navegación principal de la aplicación.
 import LogoFruteria from "../assets/banner-compras.svg";
 import { NavLink } from "react-router-dom";
 

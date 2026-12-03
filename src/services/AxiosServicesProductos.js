@@ -1,3 +1,4 @@
+// Consulta la lista de productos con Axios.
 import { Apiaxios } from "../config/api/AxiosP";
 export const AxiosProductos = async ()=>{
     try{

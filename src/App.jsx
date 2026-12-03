@@ -1,3 +1,4 @@
+// Define las rutas principales del catálogo y las compras.
 import Index from "./Index";
 import ConsumoAxios from "./catalogo/ProductosAxios";
 import ProductosFetch from "./catalogo/Index";

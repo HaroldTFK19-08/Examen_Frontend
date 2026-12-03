@@ -1,3 +1,4 @@
+// Resume los importes y la cantidad de productos del carrito.
 import useCarrito from "../store/useCarrito";
 
 export default function ResumenCompra() {

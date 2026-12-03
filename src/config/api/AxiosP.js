@@ -1,3 +1,4 @@
+// Configura el cliente Axios para DummyJSON.
 import axios from "axios";
 
 //importacion para usar axios como un archivo reutilizable

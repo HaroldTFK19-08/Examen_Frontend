@@ -1,3 +1,4 @@
+// Gestiona la carga y los errores de productos por categoría.
 import { useState, useEffect } from "react";
 import {CategoriaAxios} from "../services/CategoriaAxios"
 

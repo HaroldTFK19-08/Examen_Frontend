@@ -1,3 +1,4 @@
+// Gestiona los productos seleccionados y permite confirmar la compra.
 import useCarrito from "../store/useCarrito";
 import { useNavigate } from "react-router-dom";
 import ResumenCompra from "./ResumenCompra";

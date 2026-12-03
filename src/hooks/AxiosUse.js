@@ -1,3 +1,4 @@
+// Gestiona la carga, los productos y errores de la API con Axios.
 import { useState, useEffect } from "react";
 import { AxiosProductos } from "../services/AxiosServicesProductos";
 

@@ -1,3 +1,4 @@
+// Organiza la navegación y las rutas de compras.
 import { NavLink, Outlet } from "react-router-dom";
 
 export default function SeccionCompras() {

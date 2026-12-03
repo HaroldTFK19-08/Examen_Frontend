@@ -1,3 +1,4 @@
+// Administra el carrito y persiste el historial de pedidos con Zustand.
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 

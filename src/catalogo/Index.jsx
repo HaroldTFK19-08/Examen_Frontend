@@ -1,3 +1,4 @@
+// Consulta y filtra productos obtenidos con Fetch.
 import { useState } from "react";
 import { useFetch } from "../hooks/FetchUse";
 import useCarrito from "../store/useCarrito";

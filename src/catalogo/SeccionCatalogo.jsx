@@ -1,4 +1,6 @@
+// Agrupa la navegación y las rutas anidadas del catálogo.
 import { NavLink, Outlet } from "react-router-dom";
+import ImagenProductos from "../assets/images (1).jpeg";
 
 export default function SeccionCatalogo() {
   return (
@@ -16,6 +18,11 @@ export default function SeccionCatalogo() {
               Explora los productos y conoce cómo obtenerlos usando Axios o
               Fetch.
             </p>
+            <img
+              src={ImagenProductos}
+              alt="Productos frescos exhibidos en un mercado"
+              className="mt-6 h-56 w-full rounded-2xl object-cover shadow-sm"
+            />
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <NavLink
                 to="/catalogo/fetch"
