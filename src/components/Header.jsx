@@ -20,14 +20,15 @@ export default function Header() {
             <ul>
               <li>
                 <NavLink
-                  to="/catalogo-fetch"
+                  to="/"
+                  end
                   className={({ isActive }) =>
                     `rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-emerald-50 transition hover:-translate-y-0.5 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300 ${
                       isActive ? "bg-white/15" : ""
                     }`
                   }
                 >
-                  Fetch
+                  Inicio
                 </NavLink>
               </li>
               <li>
@@ -39,7 +40,7 @@ export default function Header() {
                     }`
                   }
                 >
-                  Axios
+                  Catálogo
                 </NavLink>
               </li>
               <li>
@@ -51,7 +52,7 @@ export default function Header() {
                     }`
                   }
                 >
-                  Carrito
+                  Mi Carrito
                 </NavLink>
               </li>
               <li>
@@ -63,7 +64,7 @@ export default function Header() {
                     }`
                   }
                 >
-                  Resumen
+                  Mis pedidos
                 </NavLink>
               </li>
             </ul>

@@ -17,13 +17,13 @@ export default function Index() {
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <button
-              onClick={() => navigate("/catalogo")}
+              onClick={() => navigate("/catalogo/axios")}
               className="rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
             >
               Ver productos con Axios
             </button>
             <button
-              onClick={() => navigate("/catalogo-fetch")}
+              onClick={() => navigate("/catalogo/fetch")}
               className="rounded-full border border-emerald-200 bg-white px-5 py-3 text-sm font-semibold text-emerald-900 transition hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
             >
               Ver productos con Fetch

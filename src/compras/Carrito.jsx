@@ -29,7 +29,7 @@ export default function Carrito() {
           Agrega productos desde las secciones de Axios o Fetch.
         </p>
         <button
-          onClick={() => navigate("/catalogo")}
+          onClick={() => navigate("/catalogo/axios")}
           className="mt-6 inline-block rounded-full bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-900"
         >
           Ver productos
